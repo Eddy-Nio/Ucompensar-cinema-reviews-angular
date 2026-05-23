@@ -1,0 +1,27 @@
+# Dependencias
+/node_modules
+
+# Builds
+/dist
+/tmp
+/out-tsc
+/bazel-out
+
+# Editor
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+
+# Misc
+/.angular/cache
+.sass-cache/
+connect.lock
+/coverage
+/libpeerconnection.log
+testem.log
+typings
+
+# Sistema
+.history/*

@@ -1,0 +1,208 @@
+// Estilos globales de CineReseñas - migracion Angular
+// Replica las variables y patrones Sass de la etapa de Profundizacion
+
+// === 1. Variables Sass ============================================
+$color-dark:      #141414;
+$color-accent:    #f5c518;   // amarillo IMDb
+$color-card:      #1e1e1e;
+$color-text:      #f0f0f0;
+$color-muted:     #999999;
+$color-dark-alt:  #252525;
+$color-border:    #333333;
+$font-primary:    'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+$transition-base: 0.3s ease;
+
+$project-name: 'CineReseñas';
+/* Proyecto: #{$project-name} | Etapa Transferencia | Angular | UCompensar */
+
+// === 2. Reset / base ==============================================
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: $color-dark;
+  color: $color-text;
+  font-family: $font-primary;
+}
+
+a {
+  color: $color-accent;
+  text-decoration: none;
+  transition: color $transition-base;
+
+  &:hover {
+    color: lighten($color-accent, 10%);
+  }
+}
+
+// === 3. Navbar / Footer ===========================================
+.navbar-dark {
+  background-color: $color-dark-alt !important;
+  border-bottom: 1px solid $color-border;
+
+  .navbar-brand {
+    color: $color-accent;
+    font-weight: bold;
+  }
+
+  .nav-link {
+    color: $color-text;
+
+    &:hover, &.active {
+      color: $color-accent;
+    }
+  }
+}
+
+.footer-dark {
+  background-color: $color-dark-alt;
+  color: $color-muted;
+  padding: 2rem 0 1rem;
+  border-top: 1px solid $color-border;
+
+  a { color: $color-accent; }
+}
+
+// === 4. Hero ======================================================
+.hero-section {
+  background: linear-gradient(135deg, $color-dark 0%, $color-dark-alt 100%);
+  padding: 4rem 0;
+  text-align: center;
+
+  h1 {
+    color: $color-accent;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  p { color: $color-muted; max-width: 720px; margin: 0 auto; }
+}
+
+// === 5. Cards de pelicula =========================================
+// Interpolacion (caso 2): construccion dinamica del selector
+$card-prefix: 'pelicula';
+
+.#{$card-prefix}-card {
+  background-color: $color-card;
+  border: 1px solid $color-border;
+  border-radius: 8px;
+  overflow: hidden;
+  height: 100%;
+  transition: transform $transition-base, border-color $transition-base;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: $color-accent;
+  }
+
+  .card-img-top {
+    height: 360px;
+    object-fit: cover;
+    background-color: $color-dark-alt;
+  }
+
+  .card-body {
+    background-color: $color-card;
+    padding: 1rem;
+  }
+
+  .card-title {
+    color: $color-text;
+    font-size: 1.1rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .card-text {
+    color: $color-muted;
+    font-size: 0.9rem;
+  }
+
+  .rating {
+    color: $color-accent;
+    font-weight: bold;
+  }
+
+  .btn-detalle {
+    background-color: $color-accent;
+    color: $color-dark;
+    border: none;
+    font-weight: 600;
+
+    &:hover { background-color: lighten($color-accent, 8%); }
+  }
+}
+
+// === 6. Pagina de detalle =========================================
+.pelicula-detalle {
+  padding: 2rem 0;
+
+  .poster {
+    width: 100%;
+    max-width: 320px;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+  }
+
+  .titulo {
+    color: $color-accent;
+    font-weight: 700;
+  }
+
+  .meta {
+    color: $color-muted;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+  }
+
+  .sinopsis {
+    color: $color-text;
+    line-height: 1.7;
+  }
+}
+
+// === 7. Formulario de contactos ===================================
+.contacto-form {
+  background-color: $color-card;
+  border: 1px solid $color-border;
+  border-radius: 8px;
+  padding: 2rem;
+  max-width: 720px;
+  margin: 2rem auto;
+
+  label {
+    color: $color-text;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+
+  .form-control, .form-select {
+    background-color: $color-dark-alt;
+    border: 1px solid $color-border;
+    color: $color-text;
+
+    &:focus {
+      border-color: $color-accent;
+      box-shadow: 0 0 0 0.15rem rgba(245, 197, 24, 0.25);
+      background-color: $color-dark-alt;
+      color: $color-text;
+    }
+  }
+
+  .btn-enviar {
+    background-color: $color-accent;
+    color: $color-dark;
+    font-weight: 700;
+    padding: 0.6rem 2rem;
+
+    &:hover { background-color: lighten($color-accent, 8%); }
+  }
+
+  .mensaje-ok {
+    color: lighten(green, 10%);
+    margin-top: 1rem;
+  }
+}
+
+// === 8. Utilidades ================================================
+.text-accent { color: $color-accent; }
+.bg-card     { background-color: $color-card; }

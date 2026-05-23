@@ -1,0 +1,109 @@
+<section class="hero-section">
+  <div class="container">
+    <h1>Contáctanos</h1>
+    <p>
+      ¿Quieres sugerirnos una película, reportar un error o dejarnos tu opinión?
+      Escríbenos y te respondemos.
+    </p>
+  </div>
+</section>
+
+<section class="container">
+  <form
+    #contactForm="ngForm"
+    (ngSubmit)="contactForm.valid && enviar()"
+    class="contacto-form"
+    novalidate
+  >
+    <div class="mb-3">
+      <label for="nombre" class="form-label">Nombre completo</label>
+      <input
+        type="text"
+        id="nombre"
+        name="nombre"
+        class="form-control"
+        required
+        minlength="3"
+        [(ngModel)]="modelo.nombre"
+        #nombre="ngModel"
+      />
+      <div *ngIf="nombre.invalid && (nombre.dirty || nombre.touched)" class="text-warning small mt-1">
+        El nombre es obligatorio (mínimo 3 caracteres).
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="correo" class="form-label">Correo electrónico</label>
+      <input
+        type="email"
+        id="correo"
+        name="correo"
+        class="form-control"
+        required
+        email
+        [(ngModel)]="modelo.correo"
+        #correo="ngModel"
+      />
+      <div *ngIf="correo.invalid && (correo.dirty || correo.touched)" class="text-warning small mt-1">
+        Ingresa un correo electrónico válido.
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="asunto" class="form-label">Asunto</label>
+      <select
+        id="asunto"
+        name="asunto"
+        class="form-select"
+        [(ngModel)]="modelo.asunto"
+        required
+      >
+        <option value="sugerencia">Sugerencia de película</option>
+        <option value="error">Reportar un error</option>
+        <option value="comentario">Comentario general</option>
+        <option value="otro">Otro</option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label for="mensaje" class="form-label">Mensaje</label>
+      <textarea
+        id="mensaje"
+        name="mensaje"
+        class="form-control"
+        rows="5"
+        required
+        minlength="10"
+        [(ngModel)]="modelo.mensaje"
+        #mensaje="ngModel"
+      ></textarea>
+      <div *ngIf="mensaje.invalid && (mensaje.dirty || mensaje.touched)" class="text-warning small mt-1">
+        El mensaje debe tener al menos 10 caracteres.
+      </div>
+    </div>
+
+    <div class="d-flex gap-2">
+      <button
+        type="submit"
+        class="btn btn-enviar"
+        [disabled]="contactForm.invalid"
+      >
+        <i class="bi bi-send-fill"></i> Enviar
+      </button>
+      <button
+        type="button"
+        class="btn btn-outline-light"
+        (click)="reiniciar()"
+        [disabled]="!enviado"
+      >
+        Nuevo mensaje
+      </button>
+    </div>
+
+    <div *ngIf="enviado" class="mensaje-ok mt-3">
+      <i class="bi bi-check-circle-fill"></i>
+      ¡Gracias, {{ modelo.nombre }}! Recibimos tu mensaje el {{ fecha }}.
+      Te responderemos a <strong>{{ modelo.correo }}</strong>.
+    </div>
+  </form>
+</section>
